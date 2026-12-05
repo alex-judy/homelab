@@ -41,7 +41,7 @@ services:
       start_period: 10s
   radarr:
     container_name: radarr
-    image: lscr.io/linuxserver/radarr:6.4.4
+    image: lscr.io/linuxserver/radarr:7.0.3
     restart: unless-stopped
     networks:
       traefik_proxy:
@@ -86,7 +86,7 @@ services:
       start_period: 10s
   radarr4k:
     container_name: radarr4k
-    image: lscr.io/linuxserver/radarr:6.4.4
+    image: lscr.io/linuxserver/radarr:7.0.3
     restart: unless-stopped
     networks:
       traefik_proxy:
