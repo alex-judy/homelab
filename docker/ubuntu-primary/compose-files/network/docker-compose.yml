@@ -75,7 +75,7 @@ services:
       start_period: 30s
   traefik:
     container_name: traefik
-    image: traefik:v3.8.0
+    image: traefik:v3.8.1
     # profiles:
     #   - traefik-network
     restart: always
