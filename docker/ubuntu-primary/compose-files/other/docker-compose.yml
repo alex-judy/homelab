@@ -40,7 +40,7 @@ services:
       start_period: 10s
   syncthing:
     container_name: syncthing
-    image: lscr.io/linuxserver/syncthing:2.1.7
+    image: lscr.io/linuxserver/syncthing:2.2.0
     restart: always
     networks: [traefik_proxy, socket_proxy]
     ports:
@@ -77,7 +77,7 @@ services:
       start_period: 10s
   paperless-redis:
     container_name: paperless-redis
-    image: redis:8.12.1-alpine
+    image: redis:8.12.2-alpine
     restart: unless-stopped
     networks: [socket_proxy]
     volumes: [$DOCKER_DIR/data/paperless-redis:/data]
