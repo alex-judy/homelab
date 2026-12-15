@@ -38,7 +38,7 @@ services:
       retries: 3
       start_period: 30s
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.3
+    image: ghcr.io/pocket-id/pocket-id:v3.1.0
     container_name: pocket-id
     restart: unless-stopped
     networks: [traefik_proxy, socket_proxy]
@@ -52,7 +52,10 @@ services:
       - PUID
       - PGID
       # other env vars (DB, etc) as needed
-    volumes: [$DOCKER_DIR/data/pocketid:/app/data]
+    user: 1000:1000
+    volumes:
+      - $DOCKER_DIR/data/pocketid:/app/data
+      - $DOCKER_DIR/data/pocketid/cache:/app/cache
     labels:
       # Traefik Labels
       - traefik.enable=true
