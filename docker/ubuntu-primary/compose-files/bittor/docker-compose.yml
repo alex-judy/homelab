@@ -7,12 +7,14 @@ services:
     cap_add: [NET_ADMIN]
     devices: [/dev/net/tun:/dev/net/tun]
     volumes: [$DOCKER_DIR/data/gluetun:/gluetun]
-    networks: [socket_proxy, traefik_proxy]
+    networks: [traefik_proxy]
     environment:
       - VPN_SERVICE_PROVIDER=private internet access
       - OPENVPN_USER=${PIA_USER}
       - OPENVPN_PASSWORD=${PIA_PASSWORD}
-      - SERVER_REGIONS=US Chicago,US East,US West
+      # - OPENVPN_PROTOCOL=tcp
+      # - OPENVPN_VERBOSITY=4
+      - SERVER_REGIONS=US Chicago, US Atlanta, US Alabama, US East
     ports:
       # qBittorrent
       - 8085:8085
