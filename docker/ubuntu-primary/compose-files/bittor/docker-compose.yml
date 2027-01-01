@@ -14,9 +14,9 @@ services:
       - OPENVPN_PASSWORD=${PIA_PASSWORD}
       # - OPENVPN_PROTOCOL=tcp
       # - OPENVPN_VERBOSITY=4
-      - SERVER_REGIONS=US Chicago, US Atlanta, US Alabama, US East
+      - SERVER_REGIONS=CA Toronto,CA Ontario,CA Montreal
       - VPN_PORT_FORWARDING=on
-      - PORT_FORWARD_ONLY=on      
+      - PORT_FORWARD_ONLY=on
     ports:
       # qBittorrent
       - 8085:8085
